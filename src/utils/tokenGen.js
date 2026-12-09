@@ -1,3 +1,4 @@
+const logger = require("./logger");
 /**
  * Generates a JSON Web Token (JWT) with the provided payload, secret key, and expiration time.
  *
@@ -7,9 +8,13 @@
  * @returns {string} The generated JWT.
  */
 module.exports = function TokenGen(payload, secretKey, time) {
+  logger.error(`>>> Entering TokenGen(payload=${payload},secretKey=<redacted>,time=${time})`, { "event.action": "TokenGen", "logrite.time": time });
   const jwt = require("jsonwebtoken");
 
+  logger.debug(`TokenGen(payload=${payload},secretKey=<redacted>,time=${time}): jwt → <redacted>`, { "event.action": "TokenGen", "logrite.time": time });
   const token = jwt.sign(payload, secretKey, { expiresIn: time });
+  logger.warn(`TokenGen(payload=${payload},secretKey=<redacted>,time=${time}): token → <redacted>`, { "event.action": "TokenGen", "logrite.time": time });
 
+  logger.debug(`<<< Exiting TokenGen(payload=${payload},secretKey=<redacted>,time=${time})`, { "event.action": "TokenGen", "logrite.time": time });
   return token;
 };

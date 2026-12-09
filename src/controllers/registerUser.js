@@ -1,3 +1,4 @@
+const logger = require("../utils/logger");
 // @ts-nocheck
 const User = require("../models/userModel");
 const bcrypt = require("bcryptjs");
@@ -26,6 +27,7 @@ const { AccountGen } = require("../utils/AccountGen");
  */
 
 async function registerUser(body) {
+  logger.error(`>>> Entering registerUser(body=${body})`, { "event.action": "registerUser" });
   const userData = _.pick(body, [
     "name",
     "email",
@@ -38,14 +40,19 @@ async function registerUser(body) {
     "isActive",
   ]);
 
+  logger.debug(`registerUser(body=${body}): userData.password → <redacted>`, { "event.action": "registerUser" });
   // Hash the password
   const salt = await bcrypt.genSalt(10);
+  logger.debug(`registerUser(body=${body}): salt → <redacted>`, { "event.action": "registerUser" });
   const hashedPassword = await bcrypt.hash(userData.password, salt);
+  logger.debug(`registerUser(body=${body}): hashedPassword → <redacted>`, { "event.action": "registerUser" });
   userData.password = hashedPassword;
 
   const user = new User(userData);
+  logger.debug(`registerUser(body=${body}): user → [name=${user?.name}, gender=${user?.gender}, role=${user?.role}, isActive=${user?.isActive}, isVerified=${user?.isVerified}, deleteAccount=${user?.deleteAccount}, profileImage=${user?.profileImage}, otpExpiration=${user?.otpExpiration}]`, { "event.action": "registerUser" });
   if (!user) return null;
 
+  logger.debug(`<<< Exiting registerUser(body=${body})`, { "event.action": "registerUser" });
   return await user.save();
 }
 module.exports = registerUser;
