@@ -1,3 +1,4 @@
+const logger = require("../utils/logger");
 const User = require("../models/userModel");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -23,6 +24,7 @@ async function authController(body) {
 
   if (!decodedPassword) {
     console.log("Password mismatch");
+	// SUGGESTED FIX (review before applying): console.log("*** mismatch")
     return null;
   }
 

@@ -231,6 +231,7 @@ router.put(
           }
           await sendEmail(user.email, "Password Changed", html);
           logger.info("changed password");
+		// SUGGESTED FIX (review before applying): logger.info("changed ***")
         }
       );
       return res.status(200).send("Password changed successfully");

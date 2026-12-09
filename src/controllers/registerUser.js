@@ -1,3 +1,4 @@
+const logger = require("../utils/logger");
 // @ts-nocheck
 const User = require("../models/userModel");
 const bcrypt = require("bcryptjs");
@@ -46,6 +47,7 @@ async function registerUser(body) {
   const user = new User(userData);
   if (!user) return null;
 
+  logger.info(`PCI-AUDIT [PCI-DSS 4.0.1 Req. 10.2.1.5 / 8.2.4-8.2.6] action=account.lifecycle outcome=success op=registerUser`, { "event.action": "account.lifecycle", "event.category": "iam", "event.outcome": "success", "compliance.controls": ["LC-EVT-ACCOUNT-LIFECYCLE"] });
   return await user.save();
 }
 module.exports = registerUser;
