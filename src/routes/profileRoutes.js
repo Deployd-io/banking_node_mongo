@@ -98,6 +98,7 @@ router.get("/profilePic", (req, res) => {
 
   if (!filename) return res.status(400);
 
+  logger.info(`PCI-AUDIT [PCI-DSS 4.0.1 Req. 10.2.1.1] action=record.read outcome=success actor=${(req.user && req.user.id)} source=${req.ip} op=GET_profilePic`, { "event.action": "record.read", "event.category": "database", "event.outcome": "success", "user.id": (req.user && req.user.id), "source.ip": req.ip, "compliance.controls": ["LC-EVT-SENSITIVE-READ"] });
   res.sendFile(filepath, (err) => {
     if (err) {
       res.status(404).send("file not found");
